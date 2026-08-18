@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Scheduler Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .proposal {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 30px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #333;
+            display: none;
+        }
+        
+        .proposal.show {
+            display: block;
+        }
+        
+        .slots {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .slots.show {
+            display: block;
+        }
+        
+        .slot-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .slot-btn {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .slot-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+        
+        .slot-btn.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .success.show {
+            display: block;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            margin-top: 20px;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .error.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Meeting Scheduler Agent</h1>
+        <p class="subtitle">Schedule meetings in seconds, not emails</p>
+        
+        <div id="requestForm">
+            <div class="form-group">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" placeholder="you@company.com" value="you@company.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="request">Meeting Request</label>
+                <textarea id="request" placeholder="e.g., Schedule Q4 planning with Alice, Bob, and Carlos next week morning preferred">Schedule Q4 planning with Alice, Bob, and Carlos next week morning preferred</textarea>
+            </div>
+            
+            <button onclick="scheduleMeeting()" id="submitBtn">Find Meeting Times</button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Finding available times...</p>
+        </div>
+        
+        <div class="error" id="error"></div>
+        
+        <div class="proposal" id="proposal"></div>
+        
+        <div class="slots" id="slots">
+            <label>Pick your preferred time:</label>
+            <div class="slot-options" id="slotOptions"></div>
+            <button onclick="confirmBooking()" id="confirmBtn" style="margin-top: 15px; display: none;">Confirm Booking</button>
+        </div>
+        
+        <div class="success" id="success"></div>
+    </div>
+    
+    <script>
+                let currentProposal = null;
+        let selectedSlot = null;
+        
+        async function scheduleMeeting() {
+            const email = document.getElementById('email').value;
+            const request = document.getElementById('request').value;
+            
+            if (!request.trim()) {
+                showError('Please enter a meeting request');
+                return;
+            }
+            
+            showLoading(true);
+            hideError();
+            hideSuccess();
+            
+            try {
+                const response = await fetch('/api/schedule', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        request: request,
+                        email: email
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    showError(data.error || 'Error scheduling meeting');
+                    showLoading(false);
+                    return;
+                }
+                
+                currentProposal = data;
+                showProposal(data.proposal);
+                showSlots(data.slots);
+                document.getElementById('requestForm').style.display = 'none';
+                
+            } catch (error) {
+                showError('Error: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        function showProposal(proposal) {
+            const elem = document.getElementById('proposal');
+            elem.textContent = proposal;
+            elem.classList.add('show');
+        }
+        
+        function showSlots(slots) {
+            const elem = document.getElementById('slots');
+            const optionsDiv = document.getElementById('slotOptions');
+            optionsDiv.innerHTML = '';
+            
+            slots.forEach((slot, index) => {
+                const letter = String.fromCharCode(65 + index); // A, B, C
+                const btn = document.createElement('button');
+                btn.className = 'slot-btn';
+                btn.textContent = letter + '\n' + slot.start;
+                btn.onclick = () => selectSlot(index, letter, btn);
+                optionsDiv.appendChild(btn);
+            });
+            
+            elem.classList.add('show');
+        }
+        
+        function selectSlot(index, letter, btn) {
+            // Remove previous selection
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+            
+            // Select new
+            btn.classList.add('selected');
+            selectedSlot = { index: index, letter: letter };
+            
+            // Show confirm button
+            document.getElementById('confirmBtn').style.display = 'block';
+        }
+        
+        async function confirmBooking() {
+            if (!selectedSlot) {
+                showError('Please select a time slot');
+                return;
+            }
+            
+            const email = document.getElementById('email').value;
+            
+            showLoading(true);
+            hideError();
+            
+            try {
+                const response = await fetch('/api/confirm', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        choice: selectedSlot.letter,
+                        proposal_data: currentProposal,
+                        email: email
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    showError(data.error || 'Error confirming booking');
+                    showLoading(false);
+                    return;
+                }
+                
+                // Show success
+                document.getElementById('slots').classList.remove('show');
+                document.getElementById('proposal').classList.remove('show');
+                showSuccess(
+                    `✅ Meeting Booked!\n\n` +
+                    `Title: ${data.meeting.title}\n` +
+                    `Time: ${data.meeting.time}\n` +
+                    `Attendees: ${data.meeting.attendees.join(', ')}\n\n` +
+                    `Confirmation emails sent to all attendees.`
+                );
+                
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    location.reload();
+                }, 3000);
+                
+            } catch (error) {
+                showError('Error: ' + error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+        
+        function showError(msg) {
+            const elem = document.getElementById('error');
+            elem.textContent = '❌ ' + msg;
+            elem.classList.add('show');
+        }
+        
+        function hideError() {
+            document.getElementById('error').classList.remove('show');
+        }
+        
+        function showSuccess(msg) {
+            const elem = document.getElementById('success');
+            elem.textContent = msg;
+            elem.classList.add('show');
+        }
+        
+        function hideSuccess() {
+            document.getElementById('success').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

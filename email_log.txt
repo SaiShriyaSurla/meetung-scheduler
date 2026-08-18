@@ -1,0 +1,240 @@
+
+============================================================
+To: you@company.com
+Subject: Meeting Proposal: Q4 Planning
+Sent: 2026-08-17T17:11:54.683978
+Type: proposal
+
+
+Hi,
+
+I found the best times for your meeting:
+
+Meeting: Q4 Planning
+Attendees: alice@company.com, bob@company.com
+
+Available Options:
+
+A) Mon Aug 17, 10:00 AM - 11:00 AM
+B) Mon Aug 17, 11:00 AM - 12:00 PM
+
+Please reply with your choice (A, B, or C) to confirm.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
+
+============================================================
+To: alice@company.com
+Subject: Confirmed: Q4 Planning
+Sent: 2026-08-17T17:11:54.684182
+Type: confirmation
+
+
+Your meeting has been scheduled!
+
+Meeting: Q4 Planning
+Time: Mon Aug 17, 10:00 AM
+Attendees: alice@company.com, bob@company.com
+
+Calendar invite attached.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
+
+============================================================
+To: bob@company.com
+Subject: Confirmed: Q4 Planning
+Sent: 2026-08-17T17:11:54.684237
+Type: confirmation
+
+
+Your meeting has been scheduled!
+
+Meeting: Q4 Planning
+Time: Mon Aug 17, 10:00 AM
+Attendees: alice@company.com, bob@company.com
+
+Calendar invite attached.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
+
+============================================================
+To: you@company.com
+Subject: Meeting Proposal: Schedule Q4 planning
+Sent: 2026-08-17T17:15:39.434956
+Type: proposal
+
+
+Hi,
+
+I found the best times for your meeting:
+
+Meeting: Schedule Q4 planning
+Attendees: alice@company.com, bob@company.com, carlos@company.com
+
+Available Options:
+
+A) Mon Aug 17, 10:00 AM - 11:00 AM
+B) Mon Aug 17, 11:00 AM - 12:00 PM
+C) Tue Aug 18, 10:00 AM - 11:00 AM
+
+Please reply with your choice (A, B, or C) to confirm.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
+
+============================================================
+To: alice@company.com
+Subject: Confirmed: Schedule Q4 planning
+Sent: 2026-08-17T17:15:43.997095
+Type: confirmation
+
+
+Your meeting has been scheduled!
+
+Meeting: Schedule Q4 planning
+Time: Mon Aug 17, 10:00 AM
+Attendees: alice@company.com, bob@company.com, carlos@company.com
+
+Calendar invite attached.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
+
+============================================================
+To: bob@company.com
+Subject: Confirmed: Schedule Q4 planning
+Sent: 2026-08-17T17:15:43.997895
+Type: confirmation
+
+
+Your meeting has been scheduled!
+
+Meeting: Schedule Q4 planning
+Time: Mon Aug 17, 10:00 AM
+Attendees: alice@company.com, bob@company.com, carlos@company.com
+
+Calendar invite attached.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
+
+============================================================
+To: carlos@company.com
+Subject: Confirmed: Schedule Q4 planning
+Sent: 2026-08-17T17:15:43.998679
+Type: confirmation
+
+
+Your meeting has been scheduled!
+
+Meeting: Schedule Q4 planning
+Time: Mon Aug 17, 10:00 AM
+Attendees: alice@company.com, bob@company.com, carlos@company.com
+
+Calendar invite attached.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
+
+============================================================
+To: agentsforhumans@gmail.com
+Subject: Meeting Proposal: Schedule Q4 planning
+Sent: 2026-08-17T17:25:56.999352
+Type: proposal
+
+
+Hi,
+
+I found the best times for your meeting:
+
+Meeting: Schedule Q4 planning
+Attendees: alice@company.com, bob@company.com, carlos@company.com
+
+Available Options:
+
+A) Mon Aug 17, 10:00 AM - 11:00 AM
+B) Mon Aug 17, 11:00 AM - 12:00 PM
+C) Tue Aug 18, 10:00 AM - 11:00 AM
+
+Please reply with your choice (A, B, or C) to confirm.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
+
+============================================================
+To: alice@company.com
+Subject: Confirmed: Schedule Q4 planning
+Sent: 2026-08-17T17:26:07.005049
+Type: confirmation
+
+
+Your meeting has been scheduled!
+
+Meeting: Schedule Q4 planning
+Time: Mon Aug 17, 11:00 AM
+Attendees: alice@company.com, bob@company.com, carlos@company.com
+
+Calendar invite attached.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
+
+============================================================
+To: bob@company.com
+Subject: Confirmed: Schedule Q4 planning
+Sent: 2026-08-17T17:26:07.005545
+Type: confirmation
+
+
+Your meeting has been scheduled!
+
+Meeting: Schedule Q4 planning
+Time: Mon Aug 17, 11:00 AM
+Attendees: alice@company.com, bob@company.com, carlos@company.com
+
+Calendar invite attached.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
+
+============================================================
+To: carlos@company.com
+Subject: Confirmed: Schedule Q4 planning
+Sent: 2026-08-17T17:26:07.006208
+Type: confirmation
+
+
+Your meeting has been scheduled!
+
+Meeting: Schedule Q4 planning
+Time: Mon Aug 17, 11:00 AM
+Attendees: alice@company.com, bob@company.com, carlos@company.com
+
+Calendar invite attached.
+
+Best regards,
+Meeting Scheduler Agent
+Powered by Strands Agents
+
